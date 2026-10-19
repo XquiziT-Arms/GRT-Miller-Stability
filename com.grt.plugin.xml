@@ -13,14 +13,15 @@ back over the local socket.
   <plugin
           name           = "GRT Miller Stability"
           id             = "com.grt.plugin.millerstabilitypy"
-          version        = "1.0.0"
+          version        = "1.0.1"
           provider       = "XquiziT Arms"
           description    = "Compute the Miller gyroscopic stability factor (SG) from bullet, barrel, velocity, and atmosphere. Pure-Python build (no 32-bit framework)."
           launch-windows = "MillerStabilityPy.exe"
           launch-linux   = "MillerStabilityPy"
+          launch-macos   = "MillerStabilityPy"
           launch-type    = "ondemand"
           launch-args    = ""
-          start-timeout  = "5.0"
+          start-timeout  = "15.0"
           enabled        = "true"
   >
     <registerevent>

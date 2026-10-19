@@ -1,3 +1,16 @@
+1.0.1
+-----
+- Fixed: on Linux the plugin never connected. GRTMultiPlatform starts
+  plugins there with --ipcfile (a Unix socket file, GRT's Linux
+  transport), and the plugin only understood --ipcport. It now
+  understands both.
+- Added: macOS builds (Apple silicon and Intel, macOS 11 and newer)
+  and a Linux build.
+- Changed: the host now waits up to 15 seconds for the plugin to
+  start (was 5), so a slow first start is not reported as a failure.
+- Changed: the "launch it from inside GRT" messages also name
+  GRTMultiPlatform.
+
 1.0.0
 -----
 First stable release.

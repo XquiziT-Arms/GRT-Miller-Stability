@@ -1,7 +1,7 @@
 """
 plugin_main.py - GRT Miller Stability plugin entry point.
 
-Launched by GRT as:   MillerStability.exe --ipcport <port>
+Launched by GRT as:   MillerStability.exe --ipcport <port>   (Linux: --ipcfile <path>)
 
 Computes the Miller gyroscopic stability factor (SG) for a bullet/barrel/
 atmosphere combination, the same public Miller twist-rule used by the Berger
@@ -22,7 +22,7 @@ import tkinter as tk
 from tkinter import filedialog, messagebox, ttk
 
 import miller_calc as mc
-from grt_ipc import GRTClient, parse_args_for_port
+from grt_ipc import GRTClient, parse_connect_args
 
 
 PAD = {"padx": 10, "pady": 5}
@@ -468,16 +468,16 @@ def _as_bool(val):
 
 
 def main():
-    port = parse_args_for_port(sys.argv)
-    if not port:
-        _no_grt("This plugin must be launched from Gordon's Reloading Tool.")
+    address = parse_connect_args(sys.argv)
+    if not address:
+        _no_grt("This plugin must be launched from GRT or GRTMultiPlatform.")
         return
     try:
-        client = GRTClient(port)
+        client = GRTClient(address)
         client.connect(timeout=5.0)
     except Exception as e:
         _log("connect FAILED: %r" % e)
-        _no_grt("Could not connect to GRT on port %s.\n\n%s" % (port, e))
+        _no_grt("Could not connect to GRT or GRTMultiPlatform.\n\n%s" % e)
         return
 
     try:
