@@ -1,0 +1,147 @@
+1.0.0
+-----
+First stable release.
+- Miller gyroscopic stability factor (SG) with velocity, temperature,
+  and altitude/pressure corrections; validated to four decimals against
+  Miller's published worked example.
+- Reads bullet diameter, weight, length, and twist from the active GRT
+  load; muzzle velocity live from GRT, or from a sim-export JSON
+  (ladder or single-load), or manual.
+- Plastic-tip correction with adjustable tip-effect percent; shows both
+  tip-adjusted and raw full-length SG.
+- Reports stability rating and the slowest twist for SG 1.5.
+- Pure Python/Tkinter build; not affected by the Windows 11 framework-
+  DLL problem of some older plugins.
+
+
+GRT Miller Stability - Changelog
+=================================
+
+Computes the Miller gyroscopic stability factor (SG) from bullet, barrel,
+velocity, and atmosphere. Pure-Python/Tkinter build (no 32-bit framework).
+
+
+0.7.1-beta
+----------
+- Fixed: with "Plastic-tipped bullet" checked, the result (SG) could be
+  pushed below the visible window so Calculate appeared to do nothing.
+  The window now grows when the tip fields are shown so the result
+  stays in view.
+- Calculate now reports any unexpected error instead of failing
+  silently (writes miller_debug.log and shows the message).
+
+
+0.7.0-beta
+----------
+- New: plastic-tip correction. Check "Plastic-tipped bullet" to enter a
+  tip length and a tip-effect percent (default 50%). A polymer tip adds
+  length but little mass, so counting the full length over-predicts
+  instability; the effect %% subtracts that fraction of the tip from the
+  length used for SG (0%% = full length, 100%% = ignore tip, like JBM).
+- The result shows the tip-adjusted SG as the headline and the raw
+  full-length SG for comparison, with a reminder that the true effect
+  is bullet-specific - verify stability at distance.
+
+
+0.6.3-beta
+----------
+- Fixed: after Read from GRT obtained live velocity, the status no
+  longer also says "Enter MUZZLE VELOCITY" (that prompt now appears
+  only when velocity wasn't obtained, e.g. Load bullet from .grtload).
+- Fixed: the "unsaved changes" note no longer fires on saved loads
+  (the changed flag is now read correctly whether GRT sends a boolean
+  or the string "false").
+
+
+0.6.2-beta
+----------
+- Fixed: Load velocity from JSON now also reads single-load exports
+  (charge/results at the top level), not just ladder exports. The
+  velocity is taken from results.MuzzleVelocity in both layouts.
+
+
+0.6.1-beta
+----------
+- Changed: velocity now always uses the live muzzle velocity from GRT
+  (Get_TabResults). Reading the average from the Measurement tab was
+  removed. Priority is now: live MV (GRT) > sim JSON > manual.
+
+
+0.6.0-beta
+----------
+- New: live velocity from GRT. Read from GRT now queries the active
+  tab's computed results (Get_TabResults) and uses the muzzle/exit
+  velocity directly - so velocity works even with UNSAVED changes and
+  with no measured data or JSON export. Falls back to the detailed
+  chunk stream (Get_Chunk/Close_ChunkStream) if needed.
+- Velocity priority: measured (from load) > live simulated (GRT) >
+  simulated (sim JSON) > manual. The status line says which was used.
+
+
+0.5.0-beta
+----------
+- New: velocity now prefers the MEASURED chronograph average stored in
+  the load itself (the Measurement tab written by the Chrono Importer:
+  AVG-E=... UNIT=ft/s). No JSON needed when the load has chrono data.
+- Velocity source priority: measured (from the load) > simulated
+  (matching sim JSON) > manual. The status line says which was used.
+- m/s measurements are converted to ft/s.
+
+
+0.4.0-beta
+----------
+- New: muzzle velocity now auto-fills too. Read from GRT looks for a
+  GRT simulation-export .json with the same base name as the load
+  (in the load's folder, Desktop, or Downloads) and uses the muzzle
+  velocity for the selected charge (propellant.mc). With the export
+  present, one click fills diameter, weight, length, twist, AND
+  velocity.
+- Added a "Load velocity from JSON..." button as a fallback when the
+  export was saved somewhere the auto-search doesn't reach.
+- Velocity is GRT's simulated value, not a measured chrono number.
+
+
+0.3.0-beta
+----------
+- New: auto-reads the load currently open in GRT. On startup (and via
+  a "Read from GRT" button) the plugin asks GRT for the active load
+  (Get_TabOnTop), reads that .grtload, and fills diameter, weight,
+  length, and twist - no file picker needed.
+- If the open load has unsaved changes, the plugin warns that values
+  are from the last save (GRT only exposes the saved file path).
+- The manual "Load bullet from .grtload..." button is still available.
+- Muzzle velocity stays manual (not stored in a .grtload).
+
+
+0.2.2-beta
+----------
+- Load from .grtload now also fills BULLET LENGTH (from glen, the
+  projectile length; verified against case geometry). Load now fills
+  diameter, weight, length, and twist -- only muzzle velocity is
+  manual (a .grtload stores no velocity; it is a sim result).
+
+
+0.2.1-beta
+----------
+- Load from .grtload now also fills BARREL TWIST (from twistlen).
+- Fixed: loading a new bullet no longer leaves the previous bullet's
+  length and velocity in the fields. Length and muzzle velocity are
+  now cleared on load (a .grtload stores neither), and any previous
+  result is reset, so nothing stale looks like loaded data.
+
+
+0.2.0-beta
+----------
+- New: "Load bullet from .grtload" button fills bullet diameter and
+  weight from a saved GRT load. Bullet length is not auto-filled
+  because GRT does not store a standalone bullet length; enter it by
+  hand (the box value, or diameter x 4.2 as a rough estimate).
+- Quieted routine debug logging; the log now records only errors.
+
+
+0.1.0-beta
+----------
+- First build. Miller twist-rule SG with velocity, temperature, and
+  altitude/pressure corrections (ICAO standard atmosphere).
+- Reports SG, a stability rating, and the slowest twist for SG 1.5.
+- Distinct plugin id and exe name so it coexists with other Miller plugins.

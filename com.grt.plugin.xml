@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes" ?>
+<GordonsReloadingTool>
+<!--
+GRT plugin manifest - GRT Miller Stability
+
+Native Python/Tkinter plugin (frozen with PyInstaller). Computes the Miller
+gyroscopic stability factor (SG) for a bullet/barrel/atmosphere combination.
+launch-type "ondemand": GRT launches it when the user clicks the toolbar
+button / menu item and passes the connection commandline; the plugin connects
+back over the local socket.
+-->
+
+  <plugin
+          name           = "GRT Miller Stability"
+          id             = "com.grt.plugin.millerstabilitypy"
+          version        = "1.0.0"
+          provider       = "XquiziT Arms"
+          description    = "Compute the Miller gyroscopic stability factor (SG) from bullet, barrel, velocity, and atmosphere. Pure-Python build (no 32-bit framework)."
+          launch-windows = "MillerStabilityPy.exe"
+          launch-linux   = "MillerStabilityPy"
+          launch-type    = "ondemand"
+          launch-args    = ""
+          start-timeout  = "5.0"
+          enabled        = "true"
+  >
+    <registerevent>
+      <event name="ColorPresetChange" enabled="true" />
+      <event name="TabSwitch" enabled="false" />
+      <event name="TabDataChange" enabled="false" />
+      <event name="TabUnitChange" enabled="false" />
+      <event name="TabClosed" enabled="false" />
+      <event name="WindowClosed" enabled="true" />
+    </registerevent>
+
+    <menu autoenable="true" icon="media/icons/icn_miller_16x16.png" icon_colorize="false">
+      <menuitem id="start" label="Miller Stability" enabled="true" checked="false" icon="media/icons/icn_miller_16x16.png"/>
+    </menu>
+
+    <toolbar>
+      <toolbaritem
+        id            = "toolbar_main"
+        label         = "GRT Miller Stability"
+        tooltip       = "Compute the Miller gyroscopic stability factor (SG)."
+        icon          = "media/icons/icn_miller_32x32.png"
+        icon_colorize = "false"
+        enabled       = "true"
+      />
+    </toolbar>
+
+  </plugin>
+</GordonsReloadingTool>
