@@ -1,4 +1,4 @@
-# GRT Miller Stability: source and build
+# Miller Stability: source and build
 
 `src/` holds the plugin source. The original source was lost, so it was
 recovered from the 1.0.0 Windows executable (PyInstaller, CPython 3.14) and

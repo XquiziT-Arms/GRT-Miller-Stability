@@ -1,3 +1,8 @@
+1.0.2
+-----
+- Changed: the plugin is called Miller Stability (was GRT Miller
+  Stability) in the Plugins menu, the toolbar and its window.
+
 1.0.1
 -----
 - Fixed: on Linux the plugin never connected. GRTMultiPlatform starts
@@ -27,7 +32,7 @@ First stable release.
   DLL problem of some older plugins.
 
 
-GRT Miller Stability - Changelog
+Miller Stability - Changelog
 =================================
 
 Computes the Miller gyroscopic stability factor (SG) from bullet, barrel,

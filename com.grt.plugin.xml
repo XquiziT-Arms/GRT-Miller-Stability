@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8" standalone="yes" ?>
 <GordonsReloadingTool>
 <!--
-GRT plugin manifest - GRT Miller Stability
+GRT plugin manifest - Miller Stability
 
 Native Python/Tkinter plugin (frozen with PyInstaller). Computes the Miller
 gyroscopic stability factor (SG) for a bullet/barrel/atmosphere combination.
@@ -11,9 +11,9 @@ back over the local socket.
 -->
 
   <plugin
-          name           = "GRT Miller Stability"
+          name           = "Miller Stability"
           id             = "com.grt.plugin.millerstabilitypy"
-          version        = "1.0.1"
+          version        = "1.0.2"
           provider       = "XquiziT Arms"
           description    = "Compute the Miller gyroscopic stability factor (SG) from bullet, barrel, velocity, and atmosphere. Pure-Python build (no 32-bit framework)."
           launch-windows = "MillerStabilityPy.exe"
@@ -40,7 +40,7 @@ back over the local socket.
     <toolbar>
       <toolbaritem
         id            = "toolbar_main"
-        label         = "GRT Miller Stability"
+        label         = "Miller Stability"
         tooltip       = "Compute the Miller gyroscopic stability factor (SG)."
         icon          = "media/icons/icn_miller_32x32.png"
         icon_colorize = "false"

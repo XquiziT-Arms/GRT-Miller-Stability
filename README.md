@@ -1,4 +1,4 @@
-# GRT Miller Stability
+# Miller Stability
 
 A plugin for GRT (Gordon's Reloading Tool) and GRTMultiPlatform. It computes the Miller gyroscopic stability
 factor (SG) for a bullet, barrel and atmosphere, and the twist rate a bullet needs.

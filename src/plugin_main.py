@@ -1,5 +1,5 @@
 """
-plugin_main.py - GRT Miller Stability plugin entry point.
+plugin_main.py - Miller Stability plugin entry point.
 
 Launched by GRT as:   MillerStability.exe --ipcport <port>   (Linux: --ipcfile <path>)
 
@@ -33,7 +33,7 @@ class MillerApp:
         self.root = root
         self.client = client
 
-        root.title("GRT Miller Stability")
+        root.title("Miller Stability")
         root.geometry("460x680")
         root.minsize(440, 600)
 
@@ -502,7 +502,7 @@ def _no_grt(text):
     try:
         r = tk.Tk()
         r.withdraw()
-        messagebox.showinfo("GRT Miller Stability", text)
+        messagebox.showinfo("Miller Stability", text)
         r.destroy()
     except Exception:
         print(text)
